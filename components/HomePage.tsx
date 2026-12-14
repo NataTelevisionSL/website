@@ -113,18 +113,22 @@ export default function HomePage({ initialSection }: { initialSection?: HomeSect
             <span className="w-6 h-px bg-black inline-block" />
             {t.studio.label}
           </p>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 items-start">
-            <div>
-              <h2 className="text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-none mb-2">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 items-stretch">
+            {/* Headline at the top, description at the bottom: fills the column next to the photo on wide screens. */}
+            {/* Headline size follows the column width so "POST-PRODUCCIÓN" never breaks at its hyphen. */}
+            <div className="flex flex-col justify-between">
+              <div>
+              <h2 className="text-[clamp(2rem,calc((100vw-4rem)/7.4),3.75rem)] lg:text-[clamp(3rem,calc((50vw-5.5rem)/10.2),7rem)] font-black uppercase leading-none mb-2">
                 {t.studio.h1}
               </h2>
-              <h2 className="text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-none mb-2 text-black">
+              <h2 className="text-[clamp(2rem,calc((100vw-4rem)/7.4),3.75rem)] lg:text-[clamp(3rem,calc((50vw-5.5rem)/10.2),7rem)] font-black uppercase leading-none mb-2 text-black">
                 {t.studio.h1accent}
               </h2>
-              <h2 className="text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-none mb-8">
+              <h2 className="text-[clamp(2rem,calc((100vw-4rem)/7.4),3.75rem)] lg:text-[clamp(3rem,calc((50vw-5.5rem)/10.2),7rem)] font-black uppercase leading-none mb-8">
                 {t.studio.h1end}
               </h2>
-              <p className="text-base md:text-lg text-white/90 leading-relaxed">
+              </div>
+              <p className="text-base md:text-lg xl:text-xl 2xl:text-2xl text-white/90 leading-relaxed max-w-[40ch] lg:max-w-[38ch]">
                 {t.studio.description}
               </p>
             </div>
