@@ -1,13 +1,12 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import VimeoBackground from "@/components/VimeoBackground";
+import HeroVideo from "@/components/HeroVideo";
 import WorkCard from "@/components/WorkCard";
-import ServicesTicker from "@/components/ServicesTicker";
 import ClientsTicker from "@/components/ClientsTicker";
 import ContactForm from "@/components/ContactForm";
 import SectionLink from "@/components/SectionLink";
-import { WORKS } from "@/data/works";
+import { WORKS, SERVICES, type Service } from "@/data/works";
 import { TEAM } from "@/data/team";
 import { useLang } from "@/contexts/LanguageContext";
 import { useCookieConsent } from "@/contexts/CookieConsentContext";
@@ -17,6 +16,9 @@ export type HomeSection = "works" | "studio" | "contact";
 export default function HomePage({ initialSection }: { initialSection?: HomeSection }) {
   const { t } = useLang();
   const { openSettings } = useCookieConsent();
+  // Service filter above the works grid; null = all projects.
+  const [filter, setFilter] = useState<Service | null>(null);
+  const works = filter ? WORKS.filter((w) => w.services.includes(filter)) : WORKS;
 
   useEffect(() => {
     if (!initialSection) return;
@@ -34,7 +36,13 @@ export default function HomePage({ initialSection }: { initialSection?: HomeSect
         {t.tagline}
       </h1>
       <section className="relative h-screen">
-        <VimeoBackground id="1201398283" poster="/img/posters/main.jpg" />
+        <HeroVideo
+          desktopSrc="/video/reel-desktop.mp4"
+          mobileSrc="/video/reel-mobile.mp4"
+          desktopPoster="/img/posters/reel-desktop.jpg"
+          mobilePoster="/img/posters/reel-mobile.jpg"
+          vimeoId="1201398283"
+        />
         {/* SCROLL INDICATOR */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-[30] flex flex-col items-center gap-1 text-rose-500 pointer-events-none select-none">
           <svg width="28" height="44" viewBox="0 0 28 44" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -53,14 +61,39 @@ export default function HomePage({ initialSection }: { initialSection?: HomeSect
         </div>
       </section>
 
-      {/* SERVICES TICKER */}
-      <ServicesTicker />
+      {/* CLIENTS TICKER */}
+      <ClientsTicker />
+
+      {/* SERVICE FILTERS: the hashtags double as the list of services */}
+      <nav
+        aria-label="Filter projects"
+        className="flex flex-wrap justify-center gap-x-6 gap-y-3 md:gap-x-10 px-6 py-6 md:py-8 bg-black border-b border-neutral-800"
+      >
+        {[null, ...SERVICES].map((s) => {
+          const active = filter === s;
+          const count = s ? WORKS.filter((w) => w.services.includes(s)).length : WORKS.length;
+          return (
+            <button
+              key={s ?? "all"}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setFilter(active ? null : s)}
+              className={`text-sm md:text-lg font-bold tracking-wide transition ${
+                active ? "text-rose-500" : "text-neutral-400 hover:text-white"
+              }`}
+            >
+              {s ? `#${s.replace(/\s+/g, "")}` : `#${t.studio.filterAll}`}
+              <sup className="ml-1 text-[10px] md:text-xs font-medium opacity-60">{count}</sup>
+            </button>
+          );
+        })}
+      </nav>
 
       {/* WORKS */}
       <section id="works" className="grid grid-cols-1 md:grid-cols-2">
-        {WORKS.map((w, i) => {
+        {works.map((w, i) => {
           const isLarge = i % 3 === 0;
-          const isAlone = !isLarge && i % 3 === 1 && i === WORKS.length - 1;
+          const isAlone = !isLarge && i % 3 === 1 && i === works.length - 1;
           return (
             <div key={w.id} className={isLarge || isAlone ? "md:col-span-2" : ""}>
               <div className={isAlone ? "md:w-1/2 md:mx-auto" : ""}>
@@ -75,9 +108,9 @@ export default function HomePage({ initialSection }: { initialSection?: HomeSect
       <section id="studio" className="text-white">
 
         {/* Top: headline full width */}
-        <div className="flex flex-col justify-center px-8 md:px-14 py-16">
-          <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-neutral-400 mb-8">
-            <span className="w-6 h-px bg-rose-500 inline-block" />
+        <div className="flex flex-col justify-center px-8 md:px-14 py-16 bg-[#ff1e40]">
+          <p className="flex items-center gap-2 text-xs uppercase tracking-widest text-white/80 mb-8">
+            <span className="w-6 h-px bg-black inline-block" />
             {t.studio.label}
           </p>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 items-start">
@@ -85,13 +118,13 @@ export default function HomePage({ initialSection }: { initialSection?: HomeSect
               <h2 className="text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-none mb-2">
                 {t.studio.h1}
               </h2>
-              <h2 className="text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-none mb-2 text-rose-500">
+              <h2 className="text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-none mb-2 text-black">
                 {t.studio.h1accent}
               </h2>
               <h2 className="text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-none mb-8">
                 {t.studio.h1end}
               </h2>
-              <p className="text-base md:text-lg text-neutral-300 leading-relaxed">
+              <p className="text-base md:text-lg text-white/90 leading-relaxed">
                 {t.studio.description}
               </p>
             </div>
@@ -126,6 +159,15 @@ export default function HomePage({ initialSection }: { initialSection?: HomeSect
                 <p className="text-[11px] text-neutral-500 mb-5 leading-snug">{member.refs}</p>
               )}
               <div className="flex flex-col gap-2">
+                {member.email && (
+                  <a
+                    href={`mailto:${member.email}`}
+                    className="flex items-center gap-2 text-xs border border-neutral-700 px-3 py-1.5 hover:border-rose-500 hover:text-rose-400 transition w-fit"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+                    {member.email}
+                  </a>
+                )}
                 {member.instagram && (
                   <a
                     href={`https://www.instagram.com/${member.instagram.replace("@", "")}/`}
@@ -173,9 +215,6 @@ export default function HomePage({ initialSection }: { initialSection?: HomeSect
             </div>
           ))}
         </div>
-
-        {/* Clients ticker */}
-        <ClientsTicker />
 
         {/* Contact form */}
         <ContactForm />
@@ -226,29 +265,24 @@ export default function HomePage({ initialSection }: { initialSection?: HomeSect
                   {t.studio.contact}
                 </SectionLink>
               </li>
-              <li>
-                <SectionLink href="/academia" className="text-rose-400 hover:underline underline-offset-4">
-                  {t.academia.title}
-                </SectionLink>
-              </li>
             </ul>
           </div>
         </footer>
 
-        <div className="px-8 md:px-14 py-6 flex flex-wrap gap-x-6 gap-y-2 text-[10px] uppercase tracking-widest text-neutral-600 border-b border-neutral-800">
-          <Link href="/legal/aviso-legal" className="hover:text-rose-400 transition">
+        <div className="bg-[#ff1e40] px-8 md:px-14 py-6 flex flex-wrap gap-x-6 gap-y-2 text-[10px] uppercase tracking-widest text-white/70 border-b border-white/30">
+          <Link href="/legal/aviso-legal" className="hover:text-black transition">
             {t.legal.notice}
           </Link>
-          <Link href="/legal/privacidad" className="hover:text-rose-400 transition">
+          <Link href="/legal/privacidad" className="hover:text-black transition">
             {t.legal.privacy}
           </Link>
-          <Link href="/legal/cookies" className="hover:text-rose-400 transition">
+          <Link href="/legal/cookies" className="hover:text-black transition">
             {t.legal.cookies}
           </Link>
           <button
             type="button"
             onClick={openSettings}
-            className="hover:text-rose-400 transition uppercase tracking-widest"
+            className="hover:text-black transition uppercase tracking-widest"
           >
             {t.legal.cookieSettings}
           </button>

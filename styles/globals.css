@@ -5,7 +5,7 @@
 :root {
   --bg: #000000;
   --fg: #e5e5e5;
-  --accent: #ff3355;
+  --accent: #ff1e40;
 }
 
 html { background: var(--bg); color: var(--fg); }

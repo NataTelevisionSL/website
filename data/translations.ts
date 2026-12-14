@@ -2,7 +2,7 @@ export type Lang = "en" | "es" | "ca";
 
 export const translations = {
   en: {
-    tagline: "Creative Production, Post-Production and Animation Studio.",
+    tagline: "Creative Production, Post-Production and Lab.",
     nav: { works: "WORKS", studio: "STUDIO", academia: "ACADEMY" },
     academia: {
       label: "Academy",
@@ -40,7 +40,7 @@ export const translations = {
       label: "About the studio",
       h1: "Creative Production,",
       h1accent: "Post-Production",
-      h1end: "and Animation Studio.",
+      h1end: "and Lab.",
       description:
         "We believe great work starts with people. Whatever your vision or budget, we work alongside you to find the right creative solution.",
       services: "SERVICES",
@@ -48,6 +48,7 @@ export const translations = {
         "Commercials, Film, Music Videos, Creative Studio, Production, Service Production, Post-Production, VFX, On-set VFX supervision, 3d animation, 2d animation, Color grading, Editing, Filmmakers, Art Direction, Motion Design, Interactive Arts, Visualizers, Pitch design, Virtual Production.",
       clients: "CLIENTS",
       clientsLabel: "Clients & collaborators",
+      filterAll: "All",
       close: "✕ close",
       follow: "FOLLOW",
       sections: "SECTIONS",
@@ -100,7 +101,7 @@ export const translations = {
     },
   },
   es: {
-    tagline: "Estudio Creativo de Producción, Post-Producción y Animación.",
+    tagline: "Estudio Creativo de Producción, Post-Producción y Lab.",
     nav: { works: "TRABAJOS", studio: "ESTUDIO", academia: "ACADEMIA" },
     academia: {
       label: "Academia",
@@ -138,7 +139,7 @@ export const translations = {
       label: "Sobre el estudio",
       h1: "Estudio Creativo de Producción,",
       h1accent: "Post-Producción",
-      h1end: "y Animación.",
+      h1end: "y Lab.",
       description:
         "Creemos que el buen trabajo empieza por las personas. Sea cual sea tu visión o presupuesto, trabajamos contigo para encontrar la solución creativa adecuada.",
       services: "SERVICIOS",
@@ -146,6 +147,7 @@ export const translations = {
         "Publicidad, Cine, Videoclips, Estudio Creativo, Producción, Producción de Servicio, Post-Producción, VFX, Supervisión on-set de VFX, Animación 3D, Animación 2D, Colorización, Montaje, Filmmakers, Dirección de Arte, Motion Design, Artes Interactivas, Visualizadores, Diseño de Pitch, Producción Virtual.",
       clients: "CLIENTES",
       clientsLabel: "Clientes & colaboradores",
+      filterAll: "Todo",
       close: "✕ cerrar",
       follow: "SÍGUENOS",
       sections: "SECCIONES",
@@ -198,7 +200,7 @@ export const translations = {
     },
   },
   ca: {
-    tagline: "Estudi Creatiu de Producció, Post-Producció i Animació.",
+    tagline: "Estudi Creatiu de Producció, Post-Producció i Lab.",
     nav: { works: "TREBALLS", studio: "ESTUDI", academia: "ACADÈMIA" },
     academia: {
       label: "Acadèmia",
@@ -236,7 +238,7 @@ export const translations = {
       label: "Sobre l'estudi",
       h1: "Estudi Creatiu de Producció,",
       h1accent: "Post-Producció",
-      h1end: "i Animació.",
+      h1end: "i Lab.",
       description:
         "Creiem que el bon treball comença per les persones. Sigui quina sigui la teva visió o pressupost, treballem al teu costat per trobar la solució creativa adequada.",
       services: "SERVEIS",
@@ -244,6 +246,7 @@ export const translations = {
         "Publicitat, Cinema, Videoclips, Estudi Creatiu, Producció, Producció de Servei, Post-Producció, VFX, Supervisió on-set de VFX, Animació 3D, Animació 2D, Colorització, Muntatge, Filmmakers, Direcció d'Art, Motion Design, Arts Interactives, Visualitzadors, Disseny de Pitch, Producció Virtual.",
       clients: "CLIENTS",
       clientsLabel: "Clients & col·laboradors",
+      filterAll: "Tot",
       close: "✕ tancar",
       follow: "SEGUEIX-NOS",
       sections: "APARTATS",

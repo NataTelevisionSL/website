@@ -39,7 +39,10 @@ export default function VimeoBackground({ id, poster }: Props) {
 
     return () => {
       clearTimeout(grace);
-      player.destroy();
+      // Not destroy(): it removes the iframe from the DOM, and React may re-run this
+      // effect on the same iframe (Strict Mode, fast refresh), leaving no video.
+      player.off("play");
+      player.off("bufferend");
     };
   }, [id]);
 

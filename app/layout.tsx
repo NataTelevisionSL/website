@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: DEFAULT_TITLE,
-    template: "%s — Nata.tv",
+    template: "%s — Nata TV",
   },
   description: DEFAULT_DESCRIPTION,
   robots: { index: true, follow: true },
@@ -36,8 +36,14 @@ export const metadata: Metadata = {
     images: ["/img/og.jpg"],
   },
   icons: {
-    icon: "/img/favicon.ico",
-    apple: "/img/apple-touch-icon.png",
+    // Google shows a square icon of at least 48px: list the PNGs too, not just the .ico.
+    icon: [
+      { url: "/img/favicon-v2.ico", sizes: "any" },
+      { url: "/img/icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/img/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/img/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/img/apple-touch-icon-v2.png",
   },
 };
 

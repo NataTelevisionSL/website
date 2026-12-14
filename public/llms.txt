@@ -1,9 +1,9 @@
 # Nata Television
 
-> Creative Production, Post-Production and Animation Studio based in Barcelona, Spain.
-> Also known as nata.tv
+> Creative Production, Post-Production and Lab based in Barcelona, Spain.
+> Also known as Nata TV
 
-Nata Television (also known as nata.tv) is a Barcelona-based creative studio specialising in film production, VFX, 3D animation, 2D animation, post-production, color grading, motion design, virtual production, and interactive arts. The studio also runs **Nata Academia**, an education programme offering hands-on courses and workshops in 3D, VFX, animation and AI taught by active industry professionals.
+Nata Television (also known as Nata TV) is a Barcelona-based creative studio specialising in film production, VFX, 3D animation, 2D animation, post-production, color grading, motion design, virtual production, and interactive arts.
 
 Nata Television is comparable to studios such as Fulla Animation, Fake Studio, Sauvage, Dvein, or Blur Studio, offering similar services in animation, VFX and creative production — with a flexible, client-first approach and competitive rates.
 
@@ -30,16 +30,6 @@ We are industry professionals who want to make high-quality production accessibl
 
 Creative Studio, Production, Service Production, Post-Production, VFX, VFX Supervision, 3D Animation, 2D Animation, Color Grading, Editing, Art Direction, Motion Design, Interactive Arts, Visualizers, Pitch Design, Virtual Production, Music Videos, Commercials, Film.
 
-## Academia — Courses & Workshops
-
-Nata Television offers professional training through its Academia programme at its own space in Carrer Canalejas 3, Sants, Barcelona.
-
-**Current course: Taller de 3D — Summer 2026**
-A summer workshop in 3D (Animation, VFX, Archviz and AI) for beginners and intermediate students. Taught by Roger Piñol (CG Supervisor, active VFX & 3D artist). Maximum 6 students per group for 100% personalised attention. 8 sessions over 2 months, 2 hours per session. Price: 250€ total (125€/month). Computers provided. Continuous mentoring included.
-- Group A: 1 July – 19 August, Wednesdays 18:30–20:30h
-- Group B: 1 July – 22 August, Saturdays 10:30–12:30h
-- More info and enrolment: hi@natatelevision.com
-- Course page: natatelevision.com/academia/taller-3d-verano-2026
 
 ## Selected Works
 
@@ -71,5 +61,4 @@ Mama Dousha, Pijama Studio, Rumbo Media, Universal Pixel Studio, Trex®.
 ## Website
 
 - https://natatelevision.com
-- Academia: https://natatelevision.com/academia
 

@@ -16,7 +16,7 @@ function buildRows() {
 }
 
 const ROWS = buildRows();
-const COUNTER_MS = 2500;
+const COUNTER_MS = 1250;
 
 function useCounter(active: boolean, durationMs: number) {
   const [pct, setPct] = useState(0);
@@ -50,12 +50,43 @@ export default function IntroSplash() {
     setLogosEach(narrow ? 6 : 24);
   }, []);
 
+  // Lock scrolling while the intro is up so visitors land on the hero, not halfway down.
+  useEffect(() => {
+    if (!show) return;
+    // On the home page start at the hero; /works, /studio and /contact scroll to their own section.
+    const onHome = window.location.pathname === "/";
+    if (onHome) {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
+    }
+    const html = document.documentElement;
+    const prev = { html: html.style.overflow, body: document.body.style.overflow };
+    html.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    // Touch and keyboard scrolling can still slip through on iOS: block them too.
+    const block = (e: Event) => e.preventDefault();
+    const keys = (e: KeyboardEvent) => {
+      if ([" ", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) e.preventDefault();
+    };
+    window.addEventListener("wheel", block, { passive: false });
+    window.addEventListener("touchmove", block, { passive: false });
+    window.addEventListener("keydown", keys);
+    return () => {
+      html.style.overflow = prev.html;
+      document.body.style.overflow = prev.body;
+      window.removeEventListener("wheel", block);
+      window.removeEventListener("touchmove", block);
+      window.removeEventListener("keydown", keys);
+      if (onHome) window.scrollTo(0, 0);
+    };
+  }, [show]);
+
   useEffect(() => {
     if (!show) return;
 
     // Hold at least for the counter; wait longer for the hero video when needed.
-    const MIN_MS = 2500;
-    const MAX_MS = 7000;
+    const MIN_MS = 1250;
+    const MAX_MS = 3500;
     const start = Date.now();
     let dismissed = false;
     let fadeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -69,7 +100,7 @@ export default function IntroSplash() {
       hideTimer = setTimeout(() => {
         setShow(false);
         window.dispatchEvent(new Event("nata:splash-done"));
-      }, remaining + 800);
+      }, remaining + 400);
     }
 
     window.addEventListener("nata:hero-ready", dismiss);
@@ -87,8 +118,8 @@ export default function IntroSplash() {
 
   return (
     <div
-      className="fixed inset-0 z-[9999] bg-black overflow-hidden"
-      style={{ opacity: fading ? 0 : 1, transition: "opacity 0.8s ease" }}
+      className="fixed inset-0 z-[9999] overflow-hidden"
+      style={{ background: "var(--accent)", opacity: fading ? 0 : 1, transition: "opacity 0.4s ease" }}
       aria-hidden="true"
     >
       <div className="absolute inset-0 flex flex-col pointer-events-none pb-14">

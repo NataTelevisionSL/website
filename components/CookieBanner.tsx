@@ -16,11 +16,11 @@ export default function CookieBanner() {
       role="dialog"
       aria-label={c.title}
     >
-      <div className="mx-auto max-w-3xl pointer-events-auto border border-neutral-700 bg-black px-5 py-5 md:px-7 md:py-6">
-        <p className="text-xs uppercase tracking-widest text-neutral-500 mb-3">{c.title}</p>
-        <p className="text-sm text-neutral-300 leading-relaxed mb-5">
+      <div className="mx-auto max-w-3xl pointer-events-auto border border-black/20 bg-[#ff1e40] shadow-[0_10px_40px_rgba(0,0,0,0.5)] px-5 py-5 md:px-7 md:py-6">
+        <p className="text-xs uppercase tracking-widest text-black font-bold mb-3">{c.title}</p>
+        <p className="text-sm text-black leading-relaxed mb-5">
           {c.body}{" "}
-          <Link href="/legal/cookies" className="text-rose-400 hover:underline underline-offset-4">
+          <Link href="/legal/cookies" className="text-black underline underline-offset-4">
             {c.policyLink}
           </Link>
           .
@@ -29,14 +29,14 @@ export default function CookieBanner() {
           <button
             type="button"
             onClick={accept}
-            className="border border-white text-white text-xs uppercase tracking-widest px-5 py-2.5 hover:bg-white hover:text-black transition"
+            className="border border-black bg-black text-white text-xs uppercase tracking-widest px-5 py-2.5 hover:bg-white hover:text-black hover:border-white transition"
           >
             {c.accept}
           </button>
           <button
             type="button"
             onClick={reject}
-            className="border border-neutral-600 text-neutral-300 text-xs uppercase tracking-widest px-5 py-2.5 hover:border-neutral-400 transition"
+            className="border border-black text-black text-xs uppercase tracking-widest px-5 py-2.5 hover:bg-black hover:text-white transition"
           >
             {c.reject}
           </button>

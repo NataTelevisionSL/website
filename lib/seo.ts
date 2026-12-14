@@ -5,10 +5,10 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://natatelevis
 export const SITE_NAME = "Nata Television";
 
 export const DEFAULT_TITLE =
-  "Nata.tv | Creative Production, Post-Production and Animation Studio";
+  "Nata TV | Creative Production, Post-Production and Lab";
 
 export const DEFAULT_DESCRIPTION =
-  "Nata Television (nata.tv) is a Barcelona-based creative studio specialising in film production, VFX, 3D animation, post-production, color grading, motion design and virtual production.";
+  "Nata Television (Nata TV) is a Barcelona-based creative studio specialising in film production, VFX, 3D animation, post-production, color grading, motion design and virtual production.";
 
 type PageSeo = {
   title: string;
@@ -18,7 +18,7 @@ type PageSeo = {
 
 export function buildMetadata({ title, description, path }: PageSeo): Metadata {
   const url = path;
-  const ogTitle = path === "/" ? title : `${title} — Nata.tv`;
+  const ogTitle = path === "/" ? title : `${title} — Nata TV`;
   return {
     title,
     description,
@@ -64,12 +64,6 @@ export const PAGE_SEO = {
       "Contact Nata Television in Barcelona. Reach us for film production, VFX, animation projects, careers and collaborations at Carrer Canalejas 3.",
     path: "/contact",
   },
-  academia: {
-    title: "Academy",
-    description:
-      "Nata Television Academy in Barcelona — 3D animation, VFX, digital drawing and mentorship courses and workshops.",
-    path: "/academia",
-  },
 } as const;
 
 export function organizationJsonLd() {
@@ -77,7 +71,7 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
-    alternateName: ["Nata.tv", "Nata Television"],
+    alternateName: ["Nata TV", "Nata Television", "Nata.tv"],
     url: SITE_URL,
     logo: `${SITE_URL}/img/og.jpg`,
     email: "admin@natatelevision.com",

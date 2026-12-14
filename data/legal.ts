@@ -3,7 +3,7 @@ import type { Lang } from "@/data/translations";
 /** Update taxId (CIF/NIF) when available — required for full LSSI compliance. */
 export const COMPANY = {
   name: "Nata Television",
-  tradeName: "Nata.tv",
+  tradeName: "Nata TV",
   address: "Carrer Canalejas 3, 08015 Barcelona, Spain",
   email: "admin@natatelevision.com",
   emailAlt: "hi@natatelevision.com",

@@ -67,7 +67,7 @@ export default function Nav() {
         <SectionLink
           href="/"
           section="top"
-          className="opacity-80 text-rose-600 font-bold hover:opacity-100 transition md:text-sm"
+          className="opacity-80 text-white font-bold hover:opacity-100 transition md:text-sm"
         >
           NATA TELEVISION ©
         </SectionLink>

@@ -6,7 +6,12 @@ export type Work = {
   vimeoId: string;
   category?: string;
   tag?: string;
+  /** Services shown as filters above the works grid (see SERVICES). */
+  services: Service[];
 };
+
+export const SERVICES = ["VFX", "Animation", "Music Video", "Graphic Design"] as const;
+export type Service = (typeof SERVICES)[number];
 
 export const WORKS: Work[] = [
   {
@@ -25,6 +30,7 @@ export const WORKS: Work[] = [
         Noé Delaye.
         `,
     vimeoId: "1231962341",
+    services: ["VFX"],
   },
   {
     id: 7,
@@ -40,6 +46,7 @@ export const WORKS: Work[] = [
         Júlia Bosch.
         `,
     vimeoId: "1233354546",
+    services: ["Graphic Design"],
   },
   {
     id: 5,
@@ -57,6 +64,7 @@ export const WORKS: Work[] = [
         Dalva Gonçalves.
         `,
     vimeoId: "1201399177",
+    services: ["VFX"],
   },
   {
     id: 3,
@@ -81,6 +89,7 @@ export const WORKS: Work[] = [
         Barcala Banys.
         `,
     vimeoId: "1192521945",
+    services: ["Music Video"],
   },
   {
     id: 4,
@@ -90,6 +99,7 @@ export const WORKS: Work[] = [
     tag: "#VFX",
     description: ``,
     vimeoId: "1197628714",
+    services: ["VFX"],
   },
   {
     id: 2,
@@ -113,6 +123,7 @@ export const WORKS: Work[] = [
         David Lozano.
         `,
     vimeoId: "1117687982",
+    services: ["VFX"],
   },
 
   {
@@ -130,6 +141,7 @@ export const WORKS: Work[] = [
         Carlos Yau.
         `,
     vimeoId: "1117687956",
+    services: ["VFX"],
   },
 
   
@@ -163,6 +175,7 @@ export const WORKS: Work[] = [
         Sergi Solanes.
         `,
     vimeoId: "1169915996",
+    services: ["Animation"],
   },
 
 ];

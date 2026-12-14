@@ -66,7 +66,8 @@ export default function WorkCard({ work, large }: { work: Work; large?: boolean 
     return () => {
       clearTimeout(grace);
       clearTimeout(fallback);
-      player.destroy();
+      // Not destroy(): it removes the iframe that React still owns.
+      player.off("play");
     };
   }, [showPreview, work.vimeoId]);
 
